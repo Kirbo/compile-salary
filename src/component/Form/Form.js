@@ -8,7 +8,7 @@ const Form = ({ hours, percentage, satisfaction, handleChange}) => (
         Hours:
       </div>
       <div>
-        <input type="number" min="0" max="744" step="1" value={hours} onChange={(e) => handleChange('hours', e.target.value)} pattern="[0-9]*" noValidate />
+        <input type="number" min="0" max="200" step="0.5" value={hours} onChange={(e) => handleChange('hours', e.target.value)} pattern="[0-9]*" noValidate />
         <span></span>
       </div>
     </div>
