@@ -6,3 +6,9 @@
 .Form div {
   padding: 5px 20px;
 }
+
+.Form div input {
+  padding: 5px 2px;
+  width: 50px;
+  text-align: right;
+}

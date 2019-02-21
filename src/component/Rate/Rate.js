@@ -5,8 +5,11 @@ import './Rate.css';
 
 import { formatMoney, getBonus } from '../../utils';
 
+import { DEFAULTS } from '../../constants';
+const { AVERAGE_PRICE } = DEFAULTS;
+
 const Rate = ({hours, rate, percentage, satisfaction}) => (
-  <div className="Rate">
+  <div className={'Rate '+(AVERAGE_PRICE === rate && 'average')}>
     <h2>{rate}€ / h</h2>
     <div className="billing">Billing: <b>{formatMoney(hours * rate)} €</b></div>
     <div className="percentage">Percentage: <b>{percentage} %</b></div>

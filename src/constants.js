@@ -23,9 +23,10 @@ export const BONUSES = {
 };
 
 export const DEFAULTS = {
-  HOURS: 147,
+  HOURS: 140,
   PERCENTAGE: 48,
   SATISFACTION: 4.6,
+  AVERAGE_PRICE: 100,
 };
 
 export const RATES = {
