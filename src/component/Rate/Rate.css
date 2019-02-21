@@ -1,0 +1,33 @@
+.Rate {
+  padding: 20px 10px;
+  border-left: 1px solid #000;
+}
+
+.Rate:hover {
+  background: #eee;
+}
+
+.Rate:first-of-type {
+  border-left: none;
+}
+
+.Rate h2 {
+  font-size: 14px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.Rate div {
+  font-size: 12px;
+}
+
+.Rate .salary {
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.Rate .salary .my-cut {
+  font-size: 16px;
+}

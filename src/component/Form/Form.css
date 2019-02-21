@@ -1,0 +1,8 @@
+.Form {
+  display: flex;
+  margin: 20px 0;
+}
+
+.Form div {
+  padding: 5px 20px;
+}
