@@ -17,7 +17,7 @@ const Form = ({ hours, percentage, satisfaction, handleChange}) => (
         Percentage:
       </div>
       <div>
-        <input type="number" min="0" max="100" step="1" value={percentage} onChange={(e) => handleChange('percentage', e.target.value)} pattern="[0-9]*" novalidate />
+        <input type="number" min="0" max="100" step="1" value={percentage} onChange={(e) => handleChange('percentage', e.target.value)} />
         <span>%</span>
       </div>
     </div>
