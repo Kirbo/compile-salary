@@ -25,8 +25,10 @@ class App extends Component {
 
   render = ({ hours, percentage, satisfaction} = this.state) => (
     <div className="App">
-      <h1>Compile Salary example</h1>
-      <Form hours={hours} percentage={percentage} satisfaction={satisfaction} handleChange={this.handleChange} />
+      <div className="header">
+        <h1>Compile Salary calculator</h1>
+        <Form hours={hours} percentage={percentage} satisfaction={satisfaction} handleChange={this.handleChange} />
+      </div>
       <Rates hours={hours} percentage={percentage} satisfaction={satisfaction} from={FROM} steps={STEP} to={TO} />
     </div>
   );
