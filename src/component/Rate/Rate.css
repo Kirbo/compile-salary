@@ -66,6 +66,10 @@
     border-top: 1px solid #000;
     padding: 10px;
   }
+  .Rate h2 {
+    margin: 0;
+    font-size: 16px;
+  }
   .Rate>div {
     flex-direction: row;
     justify-content: space-between;
