@@ -19,7 +19,7 @@ class App extends Component {
   handleChange = (property, value) => {
     this.setState(prevState => ({
       ...prevState,
-      [property]: value,
+      [property]: Number(value),
     }))
   }
 

@@ -30,7 +30,7 @@ export const DEFAULTS = {
 };
 
 export const RATES = {
-  FROM: 70,
+  FROM: 80,
   STEP: 5,
-  TO: 130,
+  TO: 120,
 };
