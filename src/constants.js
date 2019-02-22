@@ -1,3 +1,4 @@
+// Customer Satisfaction Bonus steps
 export const BONUSES = {
   3.0: 0,
   3.1: 25,
@@ -22,13 +23,15 @@ export const BONUSES = {
   5.0: 500,
 };
 
-export const DEFAULTS = {
+// Default/average values
+export const AVERAGES = {
   HOURS: 142.5,
   PERCENTAGE: 48,
   SATISFACTION: 4.6,
-  AVERAGE_PRICE: 95,
+  HOURLY_RATE: 95,
 };
 
+// Rate cards to render
 export const RATES = {
   FROM: 80,
   STEP: 5,
