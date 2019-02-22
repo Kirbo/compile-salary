@@ -26,7 +26,9 @@ class App extends Component {
 
   componentDidMount = () => {
     setTimeout(() => {
-      scroll.scrollTo(document.querySelector(`#rate-${initialState.selected}`).offsetTop - 160);
+      scroll.scrollTo(document.querySelector(`#rate-${initialState.selected}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
+        delay: 100,
+      });
     }, 100);
   }
 
@@ -40,6 +42,15 @@ class App extends Component {
       ...this.state,
       [property]: Number(value),
     }));
+
+    if (property === 'selected') {
+      setTimeout(() => {
+        scroll.scrollTo(document.querySelector(`#rate-${value}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
+          delay: 100,
+          duration: 500,
+        });
+      }, 100);
+    }
   }
 
   render = ({ hours, percentage, satisfaction, selected} = this.state) => (
