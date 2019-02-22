@@ -6,7 +6,7 @@ import './Rate.css';
 import { formatMoney, getBonus } from '../../utils';
 
 const Rate = ({ hours, rate, percentage, satisfaction, selected, handleChange}) => (
-  <div className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange('selected', rate) }>
+  <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange('selected', rate) }>
     <h2>{rate}€ / h</h2>
     <div className="billing">
       <div>Billing:</div>

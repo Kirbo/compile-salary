@@ -1,4 +1,5 @@
 import React, { Component } from 'react';
+import { animateScroll as scroll } from 'react-scroll'
 import './App.css';
 
 import Form from '../Form';
@@ -11,13 +12,23 @@ const { FROM, STEP, TO } = RATES;
 
 const USER_SELECTIONS = JSON.parse(localStorage.getItem('selections')) || {};
 
+const initialState = {
+  hours: USER_SELECTIONS.hours || HOURS,
+  percentage: USER_SELECTIONS.percentage || PERCENTAGE,
+  satisfaction: USER_SELECTIONS.satisfaction || SATISFACTION,
+  selected: USER_SELECTIONS.selected || AVERAGE_PRICE,
+};
+
 class App extends Component {
   state = {
-    hours: USER_SELECTIONS.hours || HOURS,
-    percentage: USER_SELECTIONS.percentage || PERCENTAGE,
-    satisfaction: USER_SELECTIONS.satisfaction || SATISFACTION,
-    selected: USER_SELECTIONS.selected || AVERAGE_PRICE,
+    ...initialState,
   };
+
+  componentDidMount = () => {
+    setTimeout(() => {
+      scroll.scrollTo(document.querySelector(`#rate-${initialState.selected}`).offsetTop - 160);
+    }, 100);
+  }
 
   handleChange = (property, value) => {
     this.setState(prevState => ({
