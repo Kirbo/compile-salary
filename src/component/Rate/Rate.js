@@ -5,11 +5,8 @@ import './Rate.css';
 
 import { formatMoney, getBonus } from '../../utils';
 
-import { DEFAULTS } from '../../constants';
-const { AVERAGE_PRICE } = DEFAULTS;
-
-const Rate = ({hours, rate, percentage, satisfaction}) => (
-  <div className={'Rate '+(AVERAGE_PRICE === rate ? 'average' : '')}>
+const Rate = ({ hours, rate, percentage, satisfaction, selected, handleChange}) => (
+  <div className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange('selected', rate) }>
     <h2>{rate}€ / h</h2>
     <div className="billing">
       <div>Billing:</div>
@@ -40,6 +37,7 @@ Rate.propTypes = {
   rate: PropTypes.number,
   percentage: PropTypes.number,
   satisfaction: PropTypes.number,
+  handleChange: PropTypes.func,
 };
 
 export default Rate;

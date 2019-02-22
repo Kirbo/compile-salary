@@ -6,30 +6,38 @@ import Rates from '../Rates';
 
 import { DEFAULTS, RATES } from '../../constants';
 
-const { HOURS, PERCENTAGE, SATISFACTION } = DEFAULTS;
+const { HOURS, PERCENTAGE, SATISFACTION, AVERAGE_PRICE } = DEFAULTS;
 const { FROM, STEP, TO } = RATES;
+
+const USER_SELECTIONS = JSON.parse(localStorage.getItem('selections')) || {};
 
 class App extends Component {
   state = {
-    hours: HOURS,
-    percentage: PERCENTAGE,
-    satisfaction: SATISFACTION,
+    hours: USER_SELECTIONS.hours || HOURS,
+    percentage: USER_SELECTIONS.percentage || PERCENTAGE,
+    satisfaction: USER_SELECTIONS.satisfaction || SATISFACTION,
+    selected: USER_SELECTIONS.selected || AVERAGE_PRICE,
   };
 
   handleChange = (property, value) => {
     this.setState(prevState => ({
       ...prevState,
       [property]: Number(value),
-    }))
+    }));
+
+    localStorage.setItem('selections', JSON.stringify({
+      ...this.state,
+      [property]: Number(value),
+    }));
   }
 
-  render = ({ hours, percentage, satisfaction} = this.state) => (
+  render = ({ hours, percentage, satisfaction, selected} = this.state) => (
     <div className="App">
       <div className="header">
         <h1>Compile Salary calculator</h1>
         <Form hours={hours} percentage={percentage} satisfaction={satisfaction} handleChange={this.handleChange} />
       </div>
-      <Rates hours={hours} percentage={percentage} satisfaction={satisfaction} from={FROM} steps={STEP} to={TO} />
+      <Rates hours={hours} percentage={percentage} satisfaction={satisfaction} selected={selected} from={FROM} steps={STEP} to={TO} handleChange={this.handleChange} />
     </div>
   );
 }
