@@ -12,10 +12,6 @@ const Rate = ({ hours, rate, percentage, satisfaction, selected, handleChange}) 
       <div>Billing:</div>
       <div><b>{formatMoney(hours * rate)} €</b></div>
     </div>
-    <div className="percentage">
-      <div>Percentage:</div>
-      <div><b>{percentage} %</b></div>
-    </div>
     <div className="salary">
       <div>Salary:</div>
       <div className="my-cut">
