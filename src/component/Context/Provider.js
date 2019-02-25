@@ -3,7 +3,7 @@ import { animateScroll as scroll } from 'react-scroll'
 
 import INITIAL_STATE from './InitialState';
 
-import Context from './Context'
+import { Provider as ContextProvider } from './Context'
 
 class Provider extends Component {
   state = {
@@ -31,9 +31,9 @@ class Provider extends Component {
   };
 
   render = () => (
-    <Context.Provider value={this.state}>
+    <ContextProvider value={this.state}>
       {this.props.children}
-    </Context.Provider>
+    </ContextProvider>
   )
 };
 

@@ -3,7 +3,7 @@ import React from 'react';
 import './Rates.css';
 
 import Rate from '../Rate';
-import INITIAL_STATE from '../App/InitialState';
+import INITIAL_STATE from '../Context/InitialState';
 
 const { from, to, steps } = INITIAL_STATE;
 

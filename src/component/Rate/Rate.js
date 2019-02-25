@@ -3,12 +3,11 @@ import PropTypes from 'prop-types';
 
 import './Rate.css';
 
-import Context from '../App/Context';
-
+import { Consumer } from '../Context/Context';
 import { formatNumber, getBonus } from '../../utils';
 
 const Rate = ({ rate }) => (
-  <Context.Consumer>
+  <Consumer>
     {({ hours, percentage, satisfaction, selected, handleChange }) => (
       <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange('selected', rate) }>
         <h2>{rate}€ / h</h2>
@@ -31,7 +30,7 @@ const Rate = ({ rate }) => (
         </div>
       </div>
     )}
-  </Context.Consumer>
+  </Consumer>
 );
 
 Rate.propTypes = {

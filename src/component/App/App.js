@@ -1,13 +1,13 @@
 import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
-import './App.css';
 
-import Provider from './Provider';
+import './App.css';
+import Provider from '../Context/Provider';
 
 import Form from '../Form';
 import Rates from '../Rates';
 
-import INITIAL_STATE from './InitialState';
+import INITIAL_STATE from '../Context/InitialState';
 
 class App extends Component {
   componentDidMount = () => {

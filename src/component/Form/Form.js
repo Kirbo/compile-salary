@@ -1,11 +1,12 @@
 import React from 'react';
+
 import './Form.css';
 
-import Context from '../App/Context';
+import { Consumer } from '../Context/Context';
 
 const Form = () => (
   <div className="Form">
-    <Context.Consumer>
+    <Consumer>
       {({ hours, percentage, satisfaction, handleChange }) => (
         <React.Fragment>
           <div>
@@ -37,7 +38,7 @@ const Form = () => (
           </div>
         </React.Fragment>
     )}
-    </Context.Consumer>
+    </Consumer>
   </div>
 );
 
