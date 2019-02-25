@@ -1,0 +1,40 @@
+import React, { Component } from 'react';
+import { animateScroll as scroll } from 'react-scroll'
+
+import { INITIAL_STATE } from './InitialState';
+
+import Context from './Context'
+
+class Provider extends Component {
+  state = {
+    ...INITIAL_STATE,
+    handleChange: (property, value) => {
+      this.setState(prevState => ({
+        ...prevState,
+        [property]: Number(value),
+      }));
+
+      localStorage.setItem('selections', JSON.stringify({
+        ...this.state,
+        [property]: Number(value),
+      }));
+
+      if (property === 'selected') {
+        setTimeout(() => {
+          scroll.scrollTo(document.querySelector(`#rate-${value}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
+            delay: 100,
+            duration: 500,
+          });
+        }, 100);
+      }
+    }
+  };
+
+  render = () => (
+    <Context.Provider value={this.state}>
+      {this.props.children}
+    </Context.Provider>
+  )
+};
+
+export default Provider;

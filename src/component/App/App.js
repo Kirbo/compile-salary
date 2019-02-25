@@ -2,65 +2,32 @@ import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 import './App.css';
 
+import Provider from '../App/Provider';
+
 import Form from '../Form';
 import Rates from '../Rates';
 
-import { AVERAGES, RATES } from '../../constants';
-
-const { HOURS, PERCENTAGE, SATISFACTION, HOURLY_RATE } = AVERAGES;
-const { FROM, STEP, TO } = RATES;
-
-const USER_SELECTIONS = JSON.parse(localStorage.getItem('selections')) || {};
-
-const initialState = {
-  hours: USER_SELECTIONS.hours || HOURS,
-  percentage: USER_SELECTIONS.percentage || PERCENTAGE,
-  satisfaction: USER_SELECTIONS.satisfaction || SATISFACTION,
-  selected: USER_SELECTIONS.selected || HOURLY_RATE,
-};
+import { INITIAL_STATE } from './InitialState';
 
 class App extends Component {
-  state = {
-    ...initialState,
-  };
-
   componentDidMount = () => {
     setTimeout(() => {
-      scroll.scrollTo(document.querySelector(`#rate-${initialState.selected}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
+      scroll.scrollTo(document.querySelector(`#rate-${INITIAL_STATE.selected}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
         delay: 100,
       });
     }, 100);
   }
 
-  handleChange = (property, value) => {
-    this.setState(prevState => ({
-      ...prevState,
-      [property]: Number(value),
-    }));
-
-    localStorage.setItem('selections', JSON.stringify({
-      ...this.state,
-      [property]: Number(value),
-    }));
-
-    if (property === 'selected') {
-      setTimeout(() => {
-        scroll.scrollTo(document.querySelector(`#rate-${value}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
-          delay: 100,
-          duration: 500,
-        });
-      }, 100);
-    }
-  }
-
-  render = ({ hours, percentage, satisfaction, selected} = this.state) => (
-    <div className="App">
-      <div className="header">
-        <h1>Compile Salary calculator</h1>
-        <Form hours={hours} percentage={percentage} satisfaction={satisfaction} handleChange={this.handleChange} />
+  render = () => (
+    <Provider>
+      <div className="App">
+        <div className="header">
+          <h1>Compile Salary calculator</h1>
+          <Form />
+        </div>
+        <Rates />
       </div>
-      <Rates hours={hours} percentage={percentage} satisfaction={satisfaction} selected={selected} from={FROM} steps={STEP} to={TO} handleChange={this.handleChange} />
-    </div>
+    </Provider>
   );
 }
 
