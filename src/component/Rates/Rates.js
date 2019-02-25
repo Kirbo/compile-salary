@@ -2,29 +2,21 @@ import React from 'react';
 
 import './Rates.css';
 
-import Context from '../App/Context';
 import Rate from '../Rate';
+import { INITIAL_STATE } from '../App/InitialState';
 
-const renderRates = ({ from, steps, to }) => {
-  const rates = [];
+const { from, to, steps } = INITIAL_STATE;
 
-  for (let rate = from; rate <= to; rate += steps) {
-    rates.push(
-      <Rate key={rate} rate={rate} />
-    );
-  }
-
-  return rates;
+const rates = [];
+for (let rate = from; rate <= to; rate += steps) {
+  rates.push(rate);
 }
 
 const Rates = () => (
-  <Context.Consumer>
-    {({context}) => (
-      <div className="Rates">
-        {renderRates(context)}
-      </div>
-    )}
-  </Context.Consumer>
+  <div className="Rates">
+    {rates.map(rate => <Rate key={rate} rate={rate} />)}
+  </div>
 );
+
 
 export default Rates;

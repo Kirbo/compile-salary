@@ -2,7 +2,7 @@ import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 import './App.css';
 
-import Provider from '../App/Provider';
+import Provider from './Provider';
 
 import Form from '../Form';
 import Rates from '../Rates';
