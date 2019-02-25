@@ -7,7 +7,7 @@ import Provider from './Provider';
 import Form from '../Form';
 import Rates from '../Rates';
 
-import { INITIAL_STATE } from './InitialState';
+import INITIAL_STATE from './InitialState';
 
 class App extends Component {
   componentDidMount = () => {

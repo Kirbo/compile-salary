@@ -1,7 +1,7 @@
 import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 
-import { INITIAL_STATE } from './InitialState';
+import INITIAL_STATE from './InitialState';
 
 import Context from './Context'
 
