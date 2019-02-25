@@ -1,7 +1,6 @@
 import { BONUSES } from './constants';
 
-export const formatMoney = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
-  // Strip all characters but numerical ones.
+export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
   number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
   var n = !isFinite(+number) ? 0 : +number,
     prec = !isFinite(+decimals) ? 0 : Math.abs(decimals),
@@ -12,7 +11,6 @@ export const formatMoney = (number, decimals = 2, dec_point = ',', thousands_sep
       var k = Math.pow(10, prec);
       return '' + Math.round(n * k) / k;
     };
-  // Fix for IE parseFloat(0.55).toFixed(0) = 0;
   s = (prec ? toFixedFix(n, prec) : '' + Math.round(n)).split('.');
   if (s[0].length > 3) {
     s[0] = s[0].replace(/\B(?=(?:\d{3})+(?!\d))/g, sep);

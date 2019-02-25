@@ -5,7 +5,7 @@ import './Rates.css';
 import Context from '../App/Context';
 import Rate from '../Rate';
 
-const renderRates = ({ hours, from, steps, to, percentage, satisfaction, selected }) => {
+const renderRates = ({ from, steps, to }) => {
   const rates = [];
 
   for (let rate = from; rate <= to; rate += steps) {
@@ -17,9 +17,9 @@ const renderRates = ({ hours, from, steps, to, percentage, satisfaction, selecte
   return rates;
 }
 
-const Rates = (props) => (
+const Rates = () => (
   <Context.Consumer>
-    {(context) => (
+    {({context}) => (
       <div className="Rates">
         {renderRates(context)}
       </div>

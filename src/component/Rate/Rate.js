@@ -5,7 +5,7 @@ import './Rate.css';
 
 import Context from '../App/Context';
 
-import { formatMoney, getBonus } from '../../utils';
+import { formatNumber, getBonus } from '../../utils';
 
 const Rate = ({ rate }) => (
   <Context.Consumer>
@@ -14,19 +14,19 @@ const Rate = ({ rate }) => (
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>
-          <div><b>{formatMoney(hours * rate)} €</b></div>
+          <div><b>{formatNumber(hours * rate)} €</b></div>
         </div>
         <div className="salary">
           <div>Salary:</div>
           <div className="my-cut">
-            <b>{formatMoney((hours * rate) * (percentage / 100))} €</b>
+            <b>{formatNumber((hours * rate) * (percentage / 100))} €</b>
           </div>
         </div>
-        <div className="bonus">Bonus: <b>{formatMoney(getBonus(satisfaction))} €</b></div>
+        <div className="bonus">Bonus: <b>{formatNumber(getBonus(satisfaction))} €</b></div>
         <div className="total-salary">
           <div>Total Salary:</div>
           <div className="my-cut">
-            <b>{formatMoney(Number((hours * rate) * (percentage/100)) + getBonus(satisfaction))} €</b>
+            <b>{formatNumber(Number((hours * rate) * (percentage/100)) + getBonus(satisfaction))} €</b>
           </div>
         </div>
       </div>
