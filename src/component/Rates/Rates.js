@@ -5,10 +5,10 @@ import './Rates.css';
 import Rate from '../Rate';
 import INITIAL_STATE from '../Context/InitialState';
 
-const { from, to, steps } = INITIAL_STATE;
+const { from, to, step } = INITIAL_STATE;
 
 const rates = [];
-for (let rate = from; rate <= to; rate += steps) {
+for (let rate = from; rate <= to; rate += step) {
   rates.push(rate);
 }
 

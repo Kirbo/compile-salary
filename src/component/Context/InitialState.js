@@ -11,7 +11,7 @@ const INITIAL_STATE = {
   satisfaction: USER_SELECTIONS.satisfaction || SATISFACTION,
   selected: USER_SELECTIONS.selected || HOURLY_RATE,
   from: FROM,
-  steps: STEP,
+  step: STEP,
   to: TO,
 };
 

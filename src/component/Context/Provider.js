@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 
 import INITIAL_STATE from './InitialState';
-
 import { Provider as ContextProvider } from './Context'
 
 class Provider extends Component {
