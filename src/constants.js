@@ -42,7 +42,7 @@ export const AVERAGES = {
 
 // Rate cards to render
 export const RATES = {
-  FROM: 80,
-  STEP: 5,
-  TO: 120,
+  FROM: 70,
+  STEP: 2.5,
+  TO: 130,
 };
