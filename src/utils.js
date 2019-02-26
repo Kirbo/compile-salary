@@ -1,3 +1,5 @@
+import { animateScroll as scroll } from 'react-scroll';
+
 import { BONUSES } from './constants';
 
 export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
@@ -25,3 +27,15 @@ export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_se
 export const getBonus = satisfaction => (
   BONUSES[satisfaction] || 0
 );
+
+export const scrollToSelected = (duration = 1000) => {
+  setTimeout(() => {
+    scroll.scrollTo(
+      document.querySelector(`.Rate.selected`).offsetTop - document.documentElement.clientHeight / 2,
+      {
+        duration: 500,
+        delay: 100,
+      }
+    );
+  }, 100);
+}

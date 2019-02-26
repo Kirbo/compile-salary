@@ -9,16 +9,11 @@ import AppProvider from '../Context/AppProvider';
 import Form from '../Form';
 import Rates from '../Rates';
 
+import { scrollToSelected } from '../../utils';
+
 class App extends Component {
   componentDidMount = () => {
-    setTimeout(() => {
-      scroll.scrollTo(
-        document.querySelector(`.Rate.selected`).offsetTop - document.documentElement.clientHeight / 2,
-        {
-          delay: 100
-        }
-      );
-    }, 100);
+    scrollToSelected();
   };
 
   render = () => (
