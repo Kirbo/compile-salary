@@ -1,3 +1,5 @@
+import { animateScroll as scroll } from 'react-scroll';
+
 import { BONUSES } from './constants';
 
 export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
@@ -37,13 +39,14 @@ export const scrollToSelected = (duration = 1000) => {
         behavior: 'smooth'
       });
     } else {
-      const offset = {
-        top: document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2,
+      const offset = document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2;
+      const options = {
+        duration,
+        delay: 100,
       };
-      document.querySelector('body').scroll({
-        ...offset,
-        behavior: 'smooth'
-      });
+      console.log('offset', offset);
+      console.log('options', options);
+      scroll.scrollTo(offset, options);
     }
   }, 100);
 }
