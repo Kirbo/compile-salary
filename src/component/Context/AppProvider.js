@@ -4,7 +4,7 @@ import { animateScroll as scroll } from 'react-scroll'
 import INITIAL_STATE from './InitialState';
 import { Provider } from './Context'
 
-import { PROPERTIES } from '../../constants';
+import { PROPERTIES, LOCAL_STORAGE_NAME } from '../../constants';
 
 const { SELECTED } = PROPERTIES;
 
@@ -17,7 +17,7 @@ class AppProvider extends Component {
         [property]: Number(value),
       }));
 
-      localStorage.setItem('selections', JSON.stringify({
+      localStorage.setItem(LOCAL_STORAGE_NAME, JSON.stringify({
         ...this.state,
         [property]: Number(value),
       }));

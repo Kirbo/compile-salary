@@ -1,8 +1,8 @@
-import { AVERAGES } from '../../constants';
+import { AVERAGES, LOCAL_STORAGE_NAME } from '../../constants';
 
 const INITIAL_STATE = {
   ...AVERAGES,
-  ...JSON.parse(localStorage.getItem('selections')) || {},
+  ...JSON.parse(localStorage.getItem(LOCAL_STORAGE_NAME)) || {},
 };
 
 export default INITIAL_STATE;

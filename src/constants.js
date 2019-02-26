@@ -23,6 +23,8 @@ export const BONUSES = {
   5.0: 500,
 };
 
+export const LOCAL_STORAGE_NAME = 'selections';
+
 export const PROPERTIES = {
   HOURS: 'hours',
   PERCENTAGE: 'percentage',
