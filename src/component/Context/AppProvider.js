@@ -28,7 +28,7 @@ class AppProvider extends Component {
       if (property === SELECTED) {
         setTimeout(() => {
           scroll.scrollTo(
-            document.querySelector(`#rate-${value}`).offsetTop - document.documentElement.clientHeight / 2,
+            document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2,
             {
               delay: 100,
               duration: 500

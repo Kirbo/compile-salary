@@ -10,11 +10,29 @@
 
 .Rate:hover {
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#fffaae+0,fffaae+100&0+0,1+20,1+80,0+100 */
-  background: -moz-linear-gradient(top, rgba(255, 250, 174, 0) 0%, rgba(255, 250, 174, 1) 20%, rgba(255, 250, 174, 1) 80%, rgba(255, 250, 174, 0) 100%);
+  background: -moz-linear-gradient(
+    top,
+    rgba(255, 250, 174, 0) 0%,
+    rgba(255, 250, 174, 1) 20%,
+    rgba(255, 250, 174, 1) 80%,
+    rgba(255, 250, 174, 0) 100%
+  );
   /* FF3.6-15 */
-  background: -webkit-linear-gradient(top, rgba(255, 250, 174, 0) 0%, rgba(255, 250, 174, 1) 20%, rgba(255, 250, 174, 1) 80%, rgba(255, 250, 174, 0) 100%);
+  background: -webkit-linear-gradient(
+    top,
+    rgba(255, 250, 174, 0) 0%,
+    rgba(255, 250, 174, 1) 20%,
+    rgba(255, 250, 174, 1) 80%,
+    rgba(255, 250, 174, 0) 100%
+  );
   /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(to bottom, rgba(255, 250, 174, 0) 0%, rgba(255, 250, 174, 1) 20%, rgba(255, 250, 174, 1) 80%, rgba(255, 250, 174, 0) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 250, 174, 0) 0%,
+    rgba(255, 250, 174, 1) 20%,
+    rgba(255, 250, 174, 1) 80%,
+    rgba(255, 250, 174, 0) 100%
+  );
   /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00fffaae', endColorstr='#00fffaae', GradientType=0);
   /* IE6-9 */
@@ -22,11 +40,29 @@
 
 .Rate.selected {
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#c7eebf+0,c7eebf+100&0+0,1+20,1+80,0+100 */
-  background: -moz-linear-gradient(top, rgba(199, 238, 191, 0) 0%, rgba(199, 238, 191, 1) 20%, rgba(199, 238, 191, 1) 80%, rgba(199, 238, 191, 0) 100%);
+  background: -moz-linear-gradient(
+    top,
+    rgba(199, 238, 191, 0) 0%,
+    rgba(199, 238, 191, 1) 20%,
+    rgba(199, 238, 191, 1) 80%,
+    rgba(199, 238, 191, 0) 100%
+  );
   /* FF3.6-15 */
-  background: -webkit-linear-gradient(top, rgba(199, 238, 191, 0) 0%, rgba(199, 238, 191, 1) 20%, rgba(199, 238, 191, 1) 80%, rgba(199, 238, 191, 0) 100%);
+  background: -webkit-linear-gradient(
+    top,
+    rgba(199, 238, 191, 0) 0%,
+    rgba(199, 238, 191, 1) 20%,
+    rgba(199, 238, 191, 1) 80%,
+    rgba(199, 238, 191, 0) 100%
+  );
   /* Chrome10-25,Safari5.1-6 */
-  background: linear-gradient(to bottom, rgba(199, 238, 191, 0) 0%, rgba(199, 238, 191, 1) 20%, rgba(199, 238, 191, 1) 80%, rgba(199, 238, 191, 0) 100%);
+  background: linear-gradient(
+    to bottom,
+    rgba(199, 238, 191, 0) 0%,
+    rgba(199, 238, 191, 1) 20%,
+    rgba(199, 238, 191, 1) 80%,
+    rgba(199, 238, 191, 0) 100%
+  );
   /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
   filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00c7eebf', endColorstr='#00c7eebf', GradientType=0);
   /* IE6-9 */
@@ -42,7 +78,7 @@
   text-align: center;
 }
 
-.Rate>div {
+.Rate > div {
   font-size: 12px;
   display: flex;
   flex-direction: column;
@@ -71,11 +107,63 @@
     margin: 0;
     font-size: 16px;
   }
-  .Rate>div {
+  .Rate > div {
     flex-direction: row;
     justify-content: space-between;
   }
   .Rate .total-salary {
     padding-top: 0;
+  }
+
+  .Rate:hover {
+    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#fffaae+0,fffaae+100&0+0,1+20,1+80,0+100 */
+    background: -moz-linear-gradient(
+      left,
+      rgba(255, 250, 174, 0) 0%,
+      rgba(255, 250, 174, 1) 20%,
+      rgba(255, 250, 174, 1) 80%,
+      rgba(255, 250, 174, 0) 100%
+    ); /* FF3.6-15 */
+    background: -webkit-linear-gradient(
+      left,
+      rgba(255, 250, 174, 0) 0%,
+      rgba(255, 250, 174, 1) 20%,
+      rgba(255, 250, 174, 1) 80%,
+      rgba(255, 250, 174, 0) 100%
+    ); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(
+      to right,
+      rgba(255, 250, 174, 0) 0%,
+      rgba(255, 250, 174, 1) 20%,
+      rgba(255, 250, 174, 1) 80%,
+      rgba(255, 250, 174, 0) 100%
+    ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00fffaae', endColorstr='#00fffaae',GradientType=1 ); /* IE6-9 */
+  }
+
+  .Rate.selected {
+    /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#c7eebf+0,c7eebf+100&0+0,1+20,1+80,0+100 */
+    background: -moz-linear-gradient(
+      left,
+      rgba(199, 238, 191, 0) 0%,
+      rgba(199, 238, 191, 1) 20%,
+      rgba(199, 238, 191, 1) 80%,
+      rgba(199, 238, 191, 0) 100%
+    ); /* FF3.6-15 */
+    background: -webkit-linear-gradient(
+      left,
+      rgba(199, 238, 191, 0) 0%,
+      rgba(199, 238, 191, 1) 20%,
+      rgba(199, 238, 191, 1) 80%,
+      rgba(199, 238, 191, 0) 100%
+    ); /* Chrome10-25,Safari5.1-6 */
+    background: linear-gradient(
+      to right,
+      rgba(199, 238, 191, 0) 0%,
+      rgba(199, 238, 191, 1) 20%,
+      rgba(199, 238, 191, 1) 80%,
+      rgba(199, 238, 191, 0) 100%
+    ); /* W3C, IE10+, FF16+, Chrome26+, Opera12+, Safari7+ */
+    filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#00c7eebf', endColorstr='#00c7eebf',GradientType=1 ); /* IE6-9 */
   }
 }
