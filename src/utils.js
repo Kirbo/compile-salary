@@ -44,8 +44,6 @@ export const scrollToSelected = (duration = 1000) => {
         duration,
         delay: 100,
       };
-      console.log('offset', offset);
-      console.log('options', options);
       scroll.scrollTo(offset, options);
     }
   }, 100);
