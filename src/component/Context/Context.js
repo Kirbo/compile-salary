@@ -9,4 +9,3 @@ export {
   Consumer,
   Provider,
 };
-export default Context;

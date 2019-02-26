@@ -4,7 +4,7 @@ import { animateScroll as scroll } from 'react-scroll'
 import './App.css';
 
 import { app } from '../../../package.json';
-import Provider from '../Context/Provider';
+import AppProvider from '../Context/AppProvider';
 import Form from '../Form';
 import Rates from '../Rates';
 
@@ -20,7 +20,7 @@ class App extends Component {
   }
 
   render = () => (
-    <Provider>
+    <AppProvider>
       <div className="App">
         <div className="header">
           <h1>{app.title}</h1>
@@ -28,7 +28,7 @@ class App extends Component {
         </div>
         <Rates />
       </div>
-    </Provider>
+    </AppProvider>
   );
 }
 

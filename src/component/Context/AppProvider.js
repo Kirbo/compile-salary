@@ -2,13 +2,13 @@ import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 
 import INITIAL_STATE from './InitialState';
-import { Provider as ContextProvider } from './Context'
+import { Provider } from './Context'
 
 import { PROPERTIES } from '../../constants';
 
 const { SELECTED } = PROPERTIES;
 
-class Provider extends Component {
+class AppProvider extends Component {
   state = {
     ...INITIAL_STATE,
     handleChange: (property, value) => {
@@ -34,10 +34,10 @@ class Provider extends Component {
   };
 
   render = () => (
-    <ContextProvider value={this.state}>
+    <Provider value={this.state}>
       {this.props.children}
-    </ContextProvider>
+    </Provider>
   )
 };
 
-export default Provider;
+export default AppProvider;
