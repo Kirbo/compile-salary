@@ -12,7 +12,7 @@ const { SELECTED } = PROPERTIES;
 const Rate = ({ rate }) => (
   <Consumer>
     {({ hours, percentage, satisfaction, selected, handleChange }) => (
-      <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange(SELECTED, rate) }>
+      <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'selected' : '')} onClick={() => handleChange(SELECTED, rate) }>
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>
