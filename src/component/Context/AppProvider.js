@@ -1,8 +1,8 @@
 import React, { Component } from 'react';
-import { animateScroll as scroll } from 'react-scroll'
+import { animateScroll as scroll } from 'react-scroll';
 
 import INITIAL_STATE from './InitialState';
-import { Provider } from './Context'
+import { Provider } from './Context';
 
 import { PROPERTIES, LOCAL_STORAGE_NAME } from '../../constants';
 
@@ -14,30 +14,32 @@ class AppProvider extends Component {
     handleChange: (property, value) => {
       this.setState(prevState => ({
         ...prevState,
-        [property]: Number(value),
+        [property]: Number(value)
       }));
 
-      localStorage.setItem(LOCAL_STORAGE_NAME, JSON.stringify({
-        ...this.state,
-        [property]: Number(value),
-      }));
+      localStorage.setItem(
+        LOCAL_STORAGE_NAME,
+        JSON.stringify({
+          ...this.state,
+          [property]: Number(value)
+        })
+      );
 
       if (property === SELECTED) {
         setTimeout(() => {
-          scroll.scrollTo(document.querySelector(`#rate-${value}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
-            delay: 100,
-            duration: 500,
-          });
+          scroll.scrollTo(
+            document.querySelector(`#rate-${value}`).offsetTop - document.documentElement.clientHeight / 2,
+            {
+              delay: 100,
+              duration: 500
+            }
+          );
         }, 100);
       }
     }
   };
 
-  render = () => (
-    <Provider value={this.state}>
-      {this.props.children}
-    </Provider>
-  )
-};
+  render = () => <Provider value={this.state}>{this.props.children}</Provider>;
+}
 
 export default AppProvider;

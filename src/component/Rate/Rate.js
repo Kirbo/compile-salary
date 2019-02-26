@@ -12,23 +12,33 @@ const { SELECTED } = PROPERTIES;
 const Rate = ({ rate }) => (
   <Consumer>
     {({ hours, percentage, satisfaction, selected, handleChange }) => (
-      <div id={`rate-${rate}`} className={'Rate' + (selected === rate ? ' selected' : '')} onClick={() => handleChange(SELECTED, rate) }>
+      <div
+        id={`rate-${rate}`}
+        className={'Rate' + (selected === rate ? ' selected' : '')}
+        onClick={() => handleChange(SELECTED, rate)}
+      >
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>
-          <div><b>{formatNumber(hours * rate)} €</b></div>
+          <div>
+            <b>{formatNumber(hours * rate)} €</b>
+          </div>
         </div>
         <div className="salary">
           <div>Salary:</div>
           <div className="my-cut">
-            <b>{formatNumber((hours * rate) * (percentage / 100))} €</b>
+            <b>{formatNumber(hours * rate * (percentage / 100))} €</b>
           </div>
         </div>
-        <div className="bonus">Bonus: <b>{formatNumber(getBonus(satisfaction))} €</b></div>
+        <div className="bonus">
+          Bonus: <b>{formatNumber(getBonus(satisfaction))} €</b>
+        </div>
         <div className="total-salary">
           <div>Total Salary:</div>
           <div className="my-cut">
-            <b>{formatNumber(Number((hours * rate) * (percentage/100)) + getBonus(satisfaction))} €</b>
+            <b>
+              {formatNumber(Number(hours * rate * (percentage / 100)) + getBonus(satisfaction))}{' '}€
+            </b>
           </div>
         </div>
       </div>
@@ -37,8 +47,7 @@ const Rate = ({ rate }) => (
 );
 
 Rate.propTypes = {
-  rate: PropTypes.number,
+  rate: PropTypes.number
 };
-
 
 export default Rate;
