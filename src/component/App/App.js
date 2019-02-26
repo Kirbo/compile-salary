@@ -1,5 +1,4 @@
 import React, { Component } from 'react';
-import { animateScroll as scroll } from 'react-scroll';
 import { Helmet } from 'react-helmet';
 
 import './App.css';
