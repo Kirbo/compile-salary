@@ -2,8 +2,9 @@ import React, { Component } from 'react';
 import { animateScroll as scroll } from 'react-scroll'
 
 import './App.css';
-import Provider from '../Context/Provider';
 
+import { app } from '../../../package.json';
+import Provider from '../Context/Provider';
 import Form from '../Form';
 import Rates from '../Rates';
 
@@ -22,7 +23,7 @@ class App extends Component {
     <Provider>
       <div className="App">
         <div className="header">
-          <h1>Compile Salary calculator</h1>
+          <h1>{app.title}</h1>
           <Form />
         </div>
         <Rates />
