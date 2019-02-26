@@ -2,13 +2,13 @@ import React from 'react';
 
 import './Rates.css';
 
+import { RATES } from '../../constants';
 import Rate from '../Rate';
-import INITIAL_STATE from '../Context/InitialState';
 
-const { from, to, step } = INITIAL_STATE;
+const { FROM, TO, STEP } = RATES;
 
 const rates = [];
-for (let rate = from; rate <= to; rate += step) {
+for (let rate = FROM; rate <= TO; rate += STEP) {
   rates.push(rate);
 }
 
