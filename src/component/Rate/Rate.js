@@ -5,11 +5,14 @@ import './Rate.css';
 
 import { Consumer } from '../Context/Context';
 import { formatNumber, getBonus } from '../../utils';
+import { PROPERTIES } from '../../constants';
+
+const { SELECTED } = PROPERTIES;
 
 const Rate = ({ rate }) => (
   <Consumer>
     {({ hours, percentage, satisfaction, selected, handleChange }) => (
-      <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange('selected', rate) }>
+      <div id={`rate-${rate}`} className={'Rate ' + (selected === rate ? 'average' : '')} onClick={() => handleChange(SELECTED, rate) }>
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>

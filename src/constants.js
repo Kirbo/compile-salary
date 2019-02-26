@@ -23,12 +23,19 @@ export const BONUSES = {
   5.0: 500,
 };
 
+export const PROPERTIES = {
+  HOURS: 'hours',
+  PERCENTAGE: 'percentage',
+  SATISFACTION: 'satisfaction',
+  SELECTED: 'selected',
+}
+
 // Default/average values
 export const AVERAGES = {
-  HOURS: 142.5,
-  PERCENTAGE: 48,
-  SATISFACTION: 4.6,
-  HOURLY_RATE: 95,
+  [PROPERTIES.HOURS]: 142.5,
+  [PROPERTIES.PERCENTAGE]: 48,
+  [PROPERTIES.SATISFACTION]: 4.6,
+  [PROPERTIES.SELECTED]: 95,
 };
 
 // Rate cards to render

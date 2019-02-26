@@ -4,6 +4,10 @@ import { animateScroll as scroll } from 'react-scroll'
 import INITIAL_STATE from './InitialState';
 import { Provider as ContextProvider } from './Context'
 
+import { PROPERTIES } from '../../constants';
+
+const { SELECTED } = PROPERTIES;
+
 class Provider extends Component {
   state = {
     ...INITIAL_STATE,
@@ -18,7 +22,7 @@ class Provider extends Component {
         [property]: Number(value),
       }));
 
-      if (property === 'selected') {
+      if (property === SELECTED) {
         setTimeout(() => {
           scroll.scrollTo(document.querySelector(`#rate-${value}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
             delay: 100,

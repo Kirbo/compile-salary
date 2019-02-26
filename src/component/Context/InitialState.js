@@ -1,12 +1,7 @@
 import { AVERAGES } from '../../constants';
 
-const { HOURS, PERCENTAGE, SATISFACTION, HOURLY_RATE } = AVERAGES;
-
 const INITIAL_STATE = {
-  hours: HOURS,
-  percentage: PERCENTAGE,
-  satisfaction: SATISFACTION,
-  selected: HOURLY_RATE,
+  ...AVERAGES,
   ...JSON.parse(localStorage.getItem('selections')) || {},
 };
 

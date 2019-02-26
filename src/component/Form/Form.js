@@ -3,6 +3,9 @@ import React from 'react';
 import './Form.css';
 
 import { Consumer } from '../Context/Context';
+import { PROPERTIES } from '../../constants';
+
+const { HOURS, PERCENTAGE, SATISFACTION } = PROPERTIES;
 
 const Form = () => (
   <div className="Form">
@@ -14,7 +17,7 @@ const Form = () => (
               Hours:
             </div>
             <div>
-              <input type="number" min="0" max="250" step="0.5" value={hours} onChange={(e) => handleChange('hours', e.target.value)} />
+              <input type="number" min="0" max="250" step="0.5" value={hours} onChange={(e) => handleChange(HOURS, e.target.value)} />
               <span></span>
             </div>
           </div>
@@ -23,7 +26,7 @@ const Form = () => (
               Percentage:
             </div>
             <div>
-              <input type="number" min="0" max="100" step="1" value={percentage} onChange={(e) => handleChange('percentage', e.target.value)} pattern="[0-9]*" noValidate />
+              <input type="number" min="0" max="100" step="1" value={percentage} onChange={(e) => handleChange(PERCENTAGE, e.target.value)} pattern="[0-9]*" noValidate />
               <span>%</span>
             </div>
           </div>
@@ -32,7 +35,7 @@ const Form = () => (
               Customer Satisfaction:
             </div>
             <div>
-              <input type="number" min="3.0" max="5.0" step="0.1" value={satisfaction} onChange={(e) => handleChange('satisfaction', e.target.value)} />
+              <input type="number" min="3.0" max="5.0" step="0.1" value={satisfaction} onChange={(e) => handleChange(SATISFACTION, e.target.value)} />
               <span></span>
             </div>
           </div>
