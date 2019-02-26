@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
-import { animateScroll as scroll } from 'react-scroll'
+import { animateScroll as scroll } from 'react-scroll';
+import { Helmet } from "react-helmet";
 
 import './App.css';
 
@@ -24,6 +25,9 @@ class App extends Component {
 
   render = () => (
     <AppProvider>
+      <Helmet>
+        <title>{app.title}</title>
+      </Helmet>
       <div className="App">
         <div className="header">
           <h1>{app.title}</h1>
