@@ -33,7 +33,7 @@ export const scrollToSelected = (duration = 1000) => {
     scroll.scrollTo(
       document.querySelector(`.Rate.selected`).offsetTop - document.documentElement.clientHeight / 2,
       {
-        duration: 500,
+        duration,
         delay: 100,
       }
     );
