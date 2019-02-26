@@ -28,17 +28,22 @@ export const getBonus = satisfaction => (
 
 export const scrollToSelected = (duration = 1000) => {
   setTimeout(() => {
-    let offset = {
-      top: document.querySelector(`.Rate.selected`).offsetTop - document.documentElement.clientHeight / 2,
-    };
     if (document.documentElement.clientWidth >= 900) {
-      offset = {
-        left: document.querySelector(`.Rate.selected`).offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector(`.Rate.selected`).clientWidth / 2),
+      const offset = {
+        left: document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2),
       };
+      document.querySelector('body').scroll({
+        ...offset,
+        behavior: 'smooth'
+      });
+    } else {
+      const offset = {
+        top: document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2,
+      };
+      document.querySelector('body').scroll({
+        ...offset,
+        behavior: 'smooth'
+      });
     }
-    document.querySelector("body").scroll({
-      ...offset,
-      behavior: 'smooth'
-    });
   }, 100);
 }

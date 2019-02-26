@@ -5,6 +5,7 @@ html, body {
 }
 body {
   margin-top: 160px;
+  height: calc(100% - 160px);
 }
 
 .App {
