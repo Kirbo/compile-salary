@@ -9,11 +9,14 @@ import Form from '../Form';
 import Rates from '../Rates';
 
 import INITIAL_STATE from '../Context/InitialState';
+import { PROPERTIES } from '../../constants';
+
+const { SELECTED } = PROPERTIES;
 
 class App extends Component {
   componentDidMount = () => {
     setTimeout(() => {
-      scroll.scrollTo(document.querySelector(`#rate-${INITIAL_STATE.selected}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
+      scroll.scrollTo(document.querySelector(`#rate-${INITIAL_STATE[SELECTED]}`).offsetTop - ((document.documentElement.clientHeight) / 2), {
         delay: 100,
       });
     }, 100);
