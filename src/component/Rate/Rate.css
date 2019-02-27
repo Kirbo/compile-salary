@@ -6,9 +6,11 @@
   white-space: nowrap;
   flex: 1 1 100%;
   cursor: pointer;
+  color: #555;
 }
 
 .Rate:hover {
+  color: #000;
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#fffaae+0,fffaae+100&0+0,1+20,1+80,0+100 */
   background: -moz-linear-gradient(
     top,
@@ -39,6 +41,7 @@
 }
 
 .Rate.selected {
+  color: #000;
   /* Permalink - use to edit and share this gradient: http://colorzilla.com/gradient-editor/#c7eebf+0,c7eebf+100&0+0,1+20,1+80,0+100 */
   background: -moz-linear-gradient(
     top,
