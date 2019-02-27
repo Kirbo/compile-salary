@@ -112,7 +112,7 @@
 @media screen and (orientation:portrait) {
   .Rate {
     border-left: none;
-    border-top: 1px solid #000;
+    border-top: 1px solid #aaa;
     padding: 10px;
   }
   .Rate h2 {
@@ -125,6 +125,16 @@
   }
   .Rate .total-salary {
     padding-top: 0;
+  }
+
+  .Rate:hover,
+  .Rate.selected {
+    border-top: 1px solid #000;
+  }
+
+  .Rate:hover + .Rate,
+  .Rate.selected + .Rate {
+    border-top: 1px solid #000;
   }
 
   .Rate:hover {
