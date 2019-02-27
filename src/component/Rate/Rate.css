@@ -129,11 +129,13 @@
 
   .Rate:hover,
   .Rate.selected {
+    border-left: none;
     border-top: 1px solid #000;
   }
 
   .Rate:hover + .Rate,
   .Rate.selected + .Rate {
+    border-left: none;
     border-top: 1px solid #000;
   }
 
