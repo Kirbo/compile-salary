@@ -13,7 +13,6 @@ const Rate = ({ rate }) => (
   <Consumer>
     {({ hours, percentage, satisfaction, selected, handleChange }) => (
       <div
-        id={`rate-${rate}`}
         className={'Rate' + (selected === rate ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
       >

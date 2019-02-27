@@ -13,7 +13,7 @@ for (let rate = FROM; rate <= TO; rate += STEP) {
 }
 
 const Rates = () => (
-  <div id="Rates" className="Rates">
+  <div className="Rates">
     {rates.map(rate => <Rate key={rate} rate={rate} />)}
   </div>
 );
