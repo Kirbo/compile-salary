@@ -1,8 +1,9 @@
 import scroll from 'scroll';
+import scrollDoc from 'scroll-doc';
 
 import { BONUSES } from './constants';
 
-const page = require('scroll-doc')();
+const page = scrollDoc();
 
 export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
   number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
