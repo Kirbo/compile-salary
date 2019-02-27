@@ -17,13 +17,13 @@ class App extends Component {
   }
   componentDidMount = () => {
     window.addEventListener('resize', this.windowResize);
-    scrollToSelected();
+    this.windowResize();
   }
   componentWillUnmount = () => {
     window.removeEventListener('resize', this.windowResize);
   }
   windowResize = () => {
-    const offset = 80;
+    const offset = 40;
     const width = document.documentElement.clientWidth;
     const height = document.documentElement.clientHeight;
 
