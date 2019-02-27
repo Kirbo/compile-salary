@@ -30,7 +30,9 @@ export const getBonus = satisfaction => (
 
 export const scrollToSelected = (duration = 1000) => {
   setTimeout(() => {
-    if (document.documentElement.clientWidth >= 900) {
+    const portrait = window.innerHeight > window.innerWidth;
+    const landscape = !portrait;
+    if (landscape) {
       const offset = {
         left: document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2),
       };

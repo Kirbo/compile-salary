@@ -12,8 +12,12 @@ import { scrollToSelected } from '../../utils';
 
 class App extends Component {
   componentDidMount = () => {
+    window.addEventListener('resize', scrollToSelected);
     scrollToSelected();
-  };
+  }
+  componentWillUnmount = () => {
+    window.removeEventListener('resize', scrollToSelected);
+  }
 
   render = () => (
     <AppProvider>

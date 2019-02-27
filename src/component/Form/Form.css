@@ -28,7 +28,7 @@
   font-size: 12px;
 }
 
-@media only screen and (max-width: 900px) {
+@media screen and (orientation:portrait) {
   .Form {
     flex-direction: column;
     width: 100%;

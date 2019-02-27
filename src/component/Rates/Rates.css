@@ -1,10 +1,12 @@
 .Rates {
   display: flex;
   width: 100%;
+  margin-top: 100px;
 }
 
-@media only screen and (max-width: 900px) {
+@media screen and (orientation:portrait) {
   .Rates {
+    margin-top: 160px;
     flex-direction: column;
   }
 }
