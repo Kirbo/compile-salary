@@ -23,14 +23,15 @@ class App extends Component {
     window.removeEventListener('resize', this.windowResize);
   }
   windowResize = () => {
+    const offset = 80;
     const width = document.documentElement.clientWidth;
     const height = document.documentElement.clientHeight;
 
     if (
-      height > (this.state.height + 40)
-      || height < (this.state.height - 40)
-      || width > (this.state.width + 40)
-      || width < (this.state.width - 40)
+      height > (this.state.height + offset)
+      || height < (this.state.height - offset)
+      || width > (this.state.width + offset)
+      || width < (this.state.width - offset)
     ) {
       scrollToSelected();
     }
