@@ -1,7 +1,6 @@
 html, body {
   width: 100%;
   height: 100%;
-  overflow-x: auto;
   display: flex;
   align-items: center;
 }
@@ -36,7 +35,6 @@ html, body {
 
 @media screen and (orientation:portrait) {
   html, body {
-    overflow: initial;
     display: block;
   }
   .App h1 {

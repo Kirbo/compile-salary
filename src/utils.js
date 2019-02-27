@@ -1,6 +1,8 @@
-import { animateScroll as scroll } from 'react-scroll';
+import scroll from 'scroll';
 
 import { BONUSES } from './constants';
+
+const page = require('scroll-doc')();
 
 export const formatNumber = (number, decimals = 2, dec_point = ',', thousands_sep = ' ') => {
   number = (number + '').replace(/[^0-9+\-Ee.]/g, '');
@@ -33,20 +35,11 @@ export const scrollToSelected = (duration = 1000) => {
     const portrait = window.innerHeight > window.innerWidth;
     const landscape = !portrait;
     if (landscape) {
-      const offset = {
-        left: document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2),
-      };
-      document.querySelector('body').scroll({
-        ...offset,
-        behavior: 'smooth'
-      });
+      const offset = document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2);
+      scroll.left(page, offset, { duration });
     } else {
       const offset = document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2;
-      const options = {
-        duration,
-        delay: 100,
-      };
-      scroll.scrollTo(offset, options);
+      scroll.top(page, offset, { duration });
     }
   }, 100);
 }
