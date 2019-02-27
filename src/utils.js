@@ -38,7 +38,7 @@ export const scrollToSelected = (duration = 1000) => {
       const offset = document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2);
       scroll.left(page, offset, { duration });
     } else {
-      const offset = document.querySelector('.Rate.selected').offsetTop - document.documentElement.clientHeight / 2;
+      const offset = document.querySelector('.Rate.selected').offsetTop - (document.documentElement.clientHeight / 2) + (document.querySelector('.Rate.selected').clientHeight / 2) - 80;
       scroll.top(page, offset, { duration });
     }
   }, 100);
