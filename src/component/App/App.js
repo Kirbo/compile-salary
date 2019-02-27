@@ -11,12 +11,34 @@ import Rates from '../Rates';
 import { scrollToSelected } from '../../utils';
 
 class App extends Component {
+  state = {
+    width: 0,
+    height: 0,
+  }
   componentDidMount = () => {
-    window.addEventListener('resize', scrollToSelected);
+    window.addEventListener('resize', this.windowResize);
     scrollToSelected();
   }
   componentWillUnmount = () => {
-    window.removeEventListener('resize', scrollToSelected);
+    window.removeEventListener('resize', this.windowResize);
+  }
+  windowResize = () => {
+    const width = document.documentElement.clientWidth;
+    const height = document.documentElement.clientHeight;
+
+    if (
+      height > (this.state.height + 40)
+      || height < (this.state.height - 40)
+      || width > (this.state.width + 40)
+      || width < (this.state.width - 40)
+    ) {
+      scrollToSelected();
+    }
+
+    this.setState(prevState => ({
+      width,
+      height,
+    }));
   }
 
   render = () => (
