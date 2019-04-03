@@ -3,10 +3,10 @@ import React, { Component } from 'react';
 import INITIAL_STATE from './InitialState';
 import { Provider } from './Context';
 
-import { PROPERTIES, LOCAL_STORAGE_NAME } from '../../constants';
-import { scrollToSelected } from '../../utils';
+import { PROPERTIES, LOCAL_STORAGE_NAME } from '../../assets/constants';
+import { scrollToSelected } from '../../assets/utils';
 
-const { SELECTED } = PROPERTIES;
+const { DAYS, HOURS, SELECTED } = PROPERTIES;
 
 class AppProvider extends Component {
   state = {
@@ -27,6 +27,10 @@ class AppProvider extends Component {
 
       if (property === SELECTED) {
         scrollToSelected(500);
+      }
+
+      if (property === DAYS) {
+        this.state.handleChange(HOURS, Number(value) * 7.5);
       }
     }
   };

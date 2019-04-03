@@ -1,12 +1,18 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
-import './index.css';
-import App from './component/App';
-import * as serviceWorker from './serviceWorker';
+import { render as ReactDOMRender } from 'react-dom';
 
-ReactDOM.render(<App />, document.getElementById('root'));
+import App from './container/App';
 
-// If you want your app to work offline and load faster, you can change
-// unregister() to register() below. Note this comes with some pitfalls.
-// Learn more about service workers: http://bit.ly/CRA-PWA
-serviceWorker.unregister();
+const mount = document.getElementById('root');
+
+const render = (Component, target) => {
+  ReactDOMRender(<Component />, mount);
+};
+
+if (module.hot) {
+  module.hot.accept();
+  const NextApp = require('./container/App').default;
+  render(NextApp);
+}
+
+render(App);

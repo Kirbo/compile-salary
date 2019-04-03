@@ -1,4 +1,4 @@
-import { AVERAGES, LOCAL_STORAGE_NAME } from '../../constants';
+import { AVERAGES, LOCAL_STORAGE_NAME } from '../../assets/constants';
 
 const INITIAL_STATE = {
   ...AVERAGES,

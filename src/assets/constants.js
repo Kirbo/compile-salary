@@ -26,6 +26,7 @@ export const BONUSES = {
 export const LOCAL_STORAGE_NAME = 'selections';
 
 export const PROPERTIES = {
+  DAYS: 'days',
   HOURS: 'hours',
   PERCENTAGE: 'percentage',
   SATISFACTION: 'satisfaction',
@@ -34,7 +35,8 @@ export const PROPERTIES = {
 
 // Default/average values
 export const AVERAGES = {
-  [PROPERTIES.HOURS]: 142.5,
+  [PROPERTIES.DAYS]: 21,
+  [PROPERTIES.HOURS]: 157.5,
   [PROPERTIES.PERCENTAGE]: 48,
   [PROPERTIES.SATISFACTION]: 4.6,
   [PROPERTIES.SELECTED]: 95,

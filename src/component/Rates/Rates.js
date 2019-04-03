@@ -1,8 +1,7 @@
 import React from 'react';
+import styled from 'styled-components';
 
-import './Rates.css';
-
-import { RATES } from '../../constants';
+import { RATES } from '../../assets/constants';
 import Rate from '../Rate';
 
 const { FROM, TO, STEP } = RATES;
@@ -13,10 +12,21 @@ for (let rate = FROM; rate <= TO; rate += STEP) {
 }
 
 const Rates = () => (
-  <div className="Rates">
+  <Styled>
     {rates.map(rate => <Rate key={rate} rate={rate} />)}
-  </div>
+  </Styled>
 );
+
+const Styled = styled.div`
+  display: flex;
+  width: 100%;
+  margin-top: 100px;
+
+  @media screen and (orientation:portrait) {
+    margin-top: 160px;
+    flex-direction: column;
+  }
+`;
 
 
 export default Rates;

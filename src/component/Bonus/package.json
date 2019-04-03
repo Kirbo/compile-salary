@@ -1,6 +1,6 @@
 {
-  "name": "Context",
+  "name": "Bonus",
   "version": "1.0.0",
-  "main": "Context.js",
+  "main": "Bonus.js",
   "license": "MIT"
 }

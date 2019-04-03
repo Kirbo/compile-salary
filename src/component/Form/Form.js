@@ -1,31 +1,56 @@
 import React from 'react';
+import styled from 'styled-components';
 
-import './Form.css';
+import Bonus from '../Bonus';
 
-import { Consumer } from '../Context/Context';
-import { PROPERTIES } from '../../constants';
+import { Consumer } from '../../container/App/Context';
+import { PROPERTIES } from '../../assets/constants';
 
-const { HOURS, PERCENTAGE, SATISFACTION } = PROPERTIES;
+const { DAYS, HOURS, PERCENTAGE, SATISFACTION } = PROPERTIES;
 
 const Form = () => (
   <Consumer>
-    {({ hours, percentage, satisfaction, handleChange }) => (
-      <div className="Form">
-        <div>
-          <div>Hours:</div>
-          <div>
-            <input
-              type="number"
-              min="0"
-              max="250"
-              step="0.5"
-              value={hours}
-              onChange={e => handleChange(HOURS, e.target.value)}
-            />
-            <span />
+    {({ days, hours, percentage, satisfaction, handleChange }) => (
+      <Styled>
+        <div className="days-and-hours content">
+          <div className="days content">
+            <div>
+              <a
+                target="_blank"
+                rel="noopener noreferrer"
+                href={`http://taika.org/~ilkimys/loma/${new Date().getFullYear()}.html`}
+              >
+                Days:
+              </a>
+            </div>
+            <div>
+              <input
+                type="number"
+                min="0"
+                max="31"
+                value={days}
+                pattern="[0-9]*"
+                onChange={e => handleChange(DAYS, e.target.value)}
+              />
+              <span />
+            </div>
+          </div>
+          <div className="hours content">
+            <div>Hours:</div>
+            <div>
+              <input
+                type="number"
+                min="0"
+                max="250"
+                step="0.5"
+                value={hours}
+                onChange={e => handleChange(HOURS, e.target.value)}
+              />
+              <span />
+            </div>
           </div>
         </div>
-        <div>
+        <div className="content">
           <div>Percentage:</div>
           <div>
             <input
@@ -41,8 +66,8 @@ const Form = () => (
             <span>%</span>
           </div>
         </div>
-        <div>
-          <div>Customer Satisfaction:</div>
+        <div className="content">
+          <div>Satisfaction:</div>
           <div>
             <input
               type="number"
@@ -55,9 +80,86 @@ const Form = () => (
             <span />
           </div>
         </div>
-      </div>
+        <Bonus />
+      </Styled>
     )}
   </Consumer>
 );
+
+const Styled = styled.div`
+  display: flex;
+  margin: 20px 0;
+  flex-wrap: wrap;
+  justify-content: center;
+
+  & .content {
+    padding: 5px 20px;
+    display: flex;
+    justify-content: space-between;
+
+    & .content {
+      padding: 0;
+    }
+
+    & input {
+      padding: 5px 2px;
+      margin: 0 5px;
+      width: 50px;
+      text-align: right;
+    }
+
+    & span {
+      display: inline-block;
+      width: 10px;
+      font-size: 12px;
+    }
+
+    & > div {
+      display: flex;
+      align-content: center;
+      align-items: center;
+    }
+  }
+
+  @media screen and (orientation:portrait) {
+    flex-direction: column;
+    width: 100%;
+    margin: 5px 0;
+
+    & .content {
+      padding: 2px 10px;
+      margin: 0;
+    }
+
+    & .days,
+    & .hours {
+      width: 50%;
+    }
+  }
+
+  @media screen and (orientation:landscape) and (max-width: 700px) {
+    & .content input {
+      width: 40px !important;
+    }
+  }
+
+  @media screen and (orientation:landscape) and (max-width: 660px) {
+    font-size: 14px;
+
+    & .days {
+      display: none !important;
+    }
+  }
+
+  @media screen and (orientation:landscape) and (max-width: 580px) {
+    & .content {
+      padding: 5px !important;
+    }
+  }
+
+  @media screen and (orientation:landscape) and (max-height: 380px) {
+    margin: 0 !important;
+  }
+`;
 
 export default Form;

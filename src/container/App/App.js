@@ -1,14 +1,14 @@
 import React, { Component } from 'react';
 import { Helmet } from 'react-helmet';
+import styled from 'styled-components';
 
-import './App.css';
+import AppProvider from './AppProvider';
 
+import { GlobalStyles } from '../../assets/css';
 import { app } from '../../../package.json';
-import AppProvider from '../Context/AppProvider';
-import Form from '../Form';
-import Rates from '../Rates';
-
-import { scrollToSelected } from '../../utils';
+import Form from '../../component/Form';
+import Rates from '../../component/Rates';
+import { scrollToSelected } from '../../assets/utils';
 
 class App extends Component {
   state = {
@@ -44,18 +44,67 @@ class App extends Component {
 
   render = () => (
     <AppProvider>
+      <GlobalStyles />
       <Helmet>
         <title>{app.title}</title>
       </Helmet>
-      <div className="App">
+      <Styled>
         <div className="header">
           <h1>{app.title}</h1>
           <Form />
         </div>
         <Rates />
-      </div>
+      </Styled>
     </AppProvider>
   );
 }
+
+const Styled = styled.div`
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+
+  & h1 {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  & .header {
+    position: fixed;
+    top: calc(50% - 160px);
+    left: 0;
+    width: 100%;
+    height: 120px;
+    background: #fff;
+    align-items: center;
+    flex-direction: column;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+  }
+
+  @media screen and (orientation:portrait) {
+    font-size: 14px;
+
+    & h1 {
+      font-size: 24px;
+      margin: 5px 0 0;
+    }
+
+    & .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 160px;
+      background: #fff;
+      border-bottom: 1px solid #000;
+      box-shadow: 0px 3px 10px #ccc;
+    }
+  }
+`;
 
 export default App;
