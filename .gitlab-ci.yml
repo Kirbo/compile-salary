@@ -1,0 +1,66 @@
+image: kirbownz/node8-rsync-python-ssh
+
+###### STAGES #################################################################
+stages:
+  - install
+  - test
+  - build
+  - publish
+
+###### TEMPLATES ##############################################################
+.general: &general
+  tags:
+    - gitlab-org
+  variables:
+    GIT_STRATEGY: fetch
+
+variables:
+  # Docker in Docker variables
+  DOCKER_HOST: "tcp://docker:2375"
+
+###### JOBS ###################################################################
+install:
+  <<: *general
+  stage: install
+  artifacts:
+    paths:
+      - node_modules
+    expire_in: 1 day
+  script:
+    - rm yarn.lock
+    - yarn
+
+lint:
+  <<: *general
+  stage: test
+  dependencies:
+    - install
+  script:
+    - yarn test
+
+build:
+  <<: *general
+  stage: build
+  dependencies:
+    - install
+  artifacts:
+    paths:
+      - build
+    expire_in: 1 week
+  script:
+    - yarn build
+
+# Run the jobs below only for `release` branch.
+update pages:
+  <<: *general
+  stage: deploy
+  dependencies:
+    - build
+  script:
+    - mkdir -p ~/.ssh
+    - echo "${ssh_key}" > ~/.ssh/id_rsa
+    - chmod 700 ~/.ssh
+    - chmod 600 ~/.ssh/id_rsa
+    - echo "${gitconfig}" > ~/.gitconfig
+    - ssh-keyscan -t rsa ${demo_host} >> ~/.ssh/known_hosts
+    - rsync build ${demo_user}@${demo_host}:${demo_path} --delete-after -r -v
