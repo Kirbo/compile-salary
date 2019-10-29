@@ -105,6 +105,13 @@ const Styled = styled.div`
       box-shadow: 0px 3px 10px #ccc;
     }
   }
+
+  @media screen and (orientation:landscape)and (max-height: 400px) {
+    & .header {
+      height: 110px;
+      top: 0;
+    }
+  }
 `;
 
 export default App;

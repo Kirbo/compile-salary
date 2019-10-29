@@ -52,7 +52,7 @@ const Styled = styled.div`
     }
   }
 
-  @media screen and (orientation:landscape) and (max-width: 700px) {
+  @media screen and (orientation:landscape) and (max-height: 400px) {
     & .bonus {
       margin: 0;
 

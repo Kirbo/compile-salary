@@ -137,7 +137,7 @@ const Styled = styled.div`
     border-top: 1px solid #aaa;
     padding: 10px;
     width: auto;
-    height: 100px;
+    height: 190px;
     display: flex;
     justify-content: center;
 

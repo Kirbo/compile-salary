@@ -107,7 +107,7 @@ const Styled = styled.div`
   justify-content: center;
 
   & .content {
-    padding: 5px 20px;
+    padding: 5px 10px;
     display: flex;
     justify-content: space-between;
 
@@ -140,6 +140,15 @@ const Styled = styled.div`
     width: 100%;
     margin: 5px 0;
 
+    & .days-and-hours {
+      & .days {
+        display: none;
+      }
+      & .hours {
+        width: 100%;
+      }
+    }
+
     & .content {
       padding: 2px 10px;
       margin: 0;
@@ -151,27 +160,58 @@ const Styled = styled.div`
     }
   }
 
-  @media screen and (orientation:landscape) and (max-width: 700px) {
-    & .content input {
-      width: 40px !important;
+  @media screen and (orientation:landscape) and (max-width: 763px) {
+    & .days-and-hours {
+      & .days {
+        display: none;
+      }
+      & .hours {
+        width: 100%;
+      }
+    }
+
+    & .content {
+      padding: 0 10px;
+
+      & input {
+        width: 40px !important;
+      }
     }
   }
 
   @media screen and (orientation:landscape) and (max-width: 660px) {
     font-size: 14px;
 
-    & .days {
-      display: none !important;
+    & .days-and-hours {
+      & .days {
+        display: none;
+      }
+      & .hours {
+        width: 100%;
+      }
+    }
+
+    & .content {
+      padding: 0 10px;
     }
   }
 
   @media screen and (orientation:landscape) and (max-width: 580px) {
+    & .days-and-hours {
+      & .days {
+        display: none;
+      }
+      & .hours {
+        width: 100%;
+      }
+    }
+
     & .content {
-      padding: 5px !important;
+      padding: 0 5px !important;
     }
   }
 
-  @media screen and (orientation:landscape) and (max-height: 380px) {
+  @media screen and (orientation:landscape) and (max-height: 450px) {
     margin: 0 !important;
   }
 `;
