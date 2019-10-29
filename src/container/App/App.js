@@ -74,7 +74,7 @@ const Styled = styled.div`
 
   & .header {
     position: fixed;
-    top: calc(50% - 160px);
+    top: calc(50% - 200px);
     left: 0;
     width: 100%;
     height: 120px;
@@ -99,7 +99,7 @@ const Styled = styled.div`
       top: 0;
       left: 0;
       width: 100%;
-      height: 160px;
+      height: 200px;
       background: #fff;
       border-bottom: 1px solid #000;
       box-shadow: 0px 3px 10px #ccc;

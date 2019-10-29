@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { Consumer } from '../../container/App/Context';
-import { formatNumber } from '../../assets/utils';
+import { formatNumber, getBonus } from '../../assets/utils';
 import { PROPERTIES } from '../../assets/constants';
 
 const { SELECTED } = PROPERTIES;
 
 const Rate = ({ rate }) => (
   <Consumer>
-    {({ hours, percentage, satisfaction, selected, handleChange }) => (
+    {({ hours, percentage, satisfaction, selected, taxes, handleChange }) => (
       <Styled
         className={'Rate' + (selected === rate ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
@@ -26,6 +26,18 @@ const Rate = ({ rate }) => (
           <div>Salary:</div>
           <div className="my-cut">
             <b>{formatNumber(hours * rate * (percentage / 100))} €</b>
+          </div>
+        </div>
+        <div className="total-net">
+          <div>Net Salary:</div>
+          <div className="my-cut">
+            <b>{formatNumber((hours * rate * (percentage / 100)) - (hours * rate * (percentage / 100) + 20) * (taxes / 100))} €</b>
+          </div>
+        </div>
+        <div className="total-net-bonus">
+          <div>Net Salary + Bonus:</div>
+          <div className="my-cut">
+            <b>{formatNumber((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction))) - ((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction)) + 20) * (taxes / 100)))} €</b>
           </div>
         </div>
       </Styled>
@@ -106,14 +118,17 @@ const Styled = styled.div`
     padding-bottom: 5px;
   }
 
-  & .total-salary {
+  & .total-salary,
+  & .total-net,
+  & .total-net-bonus {
     padding-top: 10px;
     display: flex;
     flex-direction: column;
     align-items: center;
   }
 
-  & .total-salary .my-cut {
+  & .total-salary .my-cut,
+  & .total-net .my-cut {
     font-size: 16px;
   }
 

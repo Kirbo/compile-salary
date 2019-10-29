@@ -31,6 +31,7 @@ export const PROPERTIES = {
   PERCENTAGE: 'percentage',
   SATISFACTION: 'satisfaction',
   SELECTED: 'selected',
+  TAXES: 'taxes',
 }
 
 // Default/average values
@@ -40,6 +41,7 @@ export const AVERAGES = {
   [PROPERTIES.PERCENTAGE]: 48,
   [PROPERTIES.SATISFACTION]: 4.6,
   [PROPERTIES.SELECTED]: 95,
+  [PROPERTIES.TAXES]: 30,
 };
 
 // Rate cards to render

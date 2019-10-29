@@ -6,11 +6,11 @@ import Bonus from '../Bonus';
 import { Consumer } from '../../container/App/Context';
 import { PROPERTIES } from '../../assets/constants';
 
-const { DAYS, HOURS, PERCENTAGE, SATISFACTION } = PROPERTIES;
+const { DAYS, HOURS, PERCENTAGE, SATISFACTION, TAXES } = PROPERTIES;
 
 const Form = () => (
   <Consumer>
-    {({ days, hours, percentage, satisfaction, handleChange }) => (
+    {({ days, hours, percentage, satisfaction, taxes, handleChange }) => (
       <Styled>
         <div className="days-and-hours content">
           <div className="days content">
@@ -18,7 +18,7 @@ const Form = () => (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href={`http://taika.org/~ilkimys/loma/${new Date().getFullYear()}.html`}
+                href={`https://edenred.fi/en/employer/lunch-benefit/working-days-calendar/`}
               >
                 Days:
               </a>
@@ -78,6 +78,20 @@ const Form = () => (
               onChange={e => handleChange(SATISFACTION, e.target.value)}
             />
             <span />
+          </div>
+        </div>
+        <div className="content">
+          <div>Taxes:</div>
+          <div>
+            <input
+              type="number"
+              min="0.0"
+              max="60.0"
+              step="0.01"
+              value={taxes}
+              onChange={e => handleChange(TAXES, e.target.value)}
+            />
+            <span>%</span>
           </div>
         </div>
         <Bonus />
