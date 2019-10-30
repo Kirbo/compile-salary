@@ -85,7 +85,7 @@ const Form = () => (
             <a
               target="_blank"
               rel="noopener noreferrer"
-              href="https://avoinomavero.vero.fi/_/"
+              href="https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/verokortti/veroprosenttilaskuri/"
             >
               Taxes:
           </a>
