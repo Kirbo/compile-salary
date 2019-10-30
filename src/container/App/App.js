@@ -99,7 +99,7 @@ const Styled = styled.div`
       top: 0;
       left: 0;
       width: 100%;
-      height: 200px;
+      height: auto;
       background: #fff;
       border-bottom: 1px solid #000;
       box-shadow: 0px 3px 10px #ccc;

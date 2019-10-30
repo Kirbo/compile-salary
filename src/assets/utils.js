@@ -39,7 +39,7 @@ export const scrollToSelected = (duration = 1000) => {
       const offset = document.querySelector('.Rate.selected').offsetLeft - (document.documentElement.clientWidth / 2) + (document.querySelector('.Rate.selected').clientWidth / 2);
       scroll.left(page, offset, { duration });
     } else {
-      const offset = document.querySelector('.Rate.selected').offsetTop - (document.documentElement.clientHeight / 2) + (document.querySelector('.Rate.selected').clientHeight / 2) - 100;
+      const offset = document.querySelector('.Rate.selected').offsetTop - (document.documentElement.clientHeight / 2) + (document.querySelector('.Rate.selected').clientHeight / 2) - (document.querySelector('.header').clientHeight / 2);
       scroll.top(page, offset, { duration });
     }
   }, 100);
