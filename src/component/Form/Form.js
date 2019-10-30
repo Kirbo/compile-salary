@@ -95,7 +95,7 @@ const Form = () => (
               type="number"
               min="0.0"
               max="60.0"
-              step="0.01"
+              step="0.25"
               value={taxes}
               onChange={e => handleChange(TAXES, e.target.value)}
             />
