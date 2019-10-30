@@ -18,7 +18,7 @@ const Form = () => (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href={`https://edenred.fi/en/employer/lunch-benefit/working-days-calendar/`}
+                href="https://edenred.fi/en/employer/lunch-benefit/working-days-calendar/"
               >
                 Days:
               </a>
@@ -81,7 +81,15 @@ const Form = () => (
           </div>
         </div>
         <div className="content">
-          <div>Taxes:</div>
+          <div>
+            <a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://avoinomavero.vero.fi/_/"
+            >
+              Taxes:
+          </a>
+          </div>
           <div>
             <input
               type="number"
