@@ -18,7 +18,7 @@ const Form = () => (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://edenred.fi/en/employer/lunch-benefit/working-days-calendar/"
+                href={`https://edenred.fi/fi/tyonantaja/lounasetu/tyopaivakalenteri/tyopaivakalenteri-${(new Date()).getFullYear()}/`}
               >
                 Days:
               </a>
