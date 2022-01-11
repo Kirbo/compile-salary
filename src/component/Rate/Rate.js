@@ -15,6 +15,7 @@ const Rate = ({ rate }) => (
         className={'Rate' + (selected === rate ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
       >
+        ({rate} === {selected} = {rate === selected})
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>
