@@ -1,12 +1,14 @@
 import React from 'react';
 import styled from 'styled-components';
 
+/*
 import Bonus from '../Bonus';
+*/
 
 import { Consumer } from '../../container/App/Context';
 import { PROPERTIES } from '../../assets/constants';
 
-const { DAYS, HOURS, PERCENTAGE, SATISFACTION, TAXES } = PROPERTIES;
+const { DAYS, HOURS, PERCENTAGE /*, SATISFACTION*/, TAXES } = PROPERTIES;
 
 const Form = () => (
   <Consumer>
