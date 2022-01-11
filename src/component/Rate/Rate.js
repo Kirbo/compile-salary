@@ -3,14 +3,14 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { Consumer } from '../../container/App/Context';
-import { formatNumber, getBonus } from '../../assets/utils';
+import { formatNumber /*, getBonus */ } from '../../assets/utils';
 import { PROPERTIES } from '../../assets/constants';
 
 const { SELECTED } = PROPERTIES;
 
 const Rate = ({ rate }) => (
   <Consumer>
-    {({ hours, percentage, satisfaction, selected, taxes, handleChange }) => (
+    {({ hours, percentage, /*satisfaction,*/ selected, taxes, handleChange }) => (
       <Styled
         className={'Rate' + (selected === rate ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
