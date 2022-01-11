@@ -12,10 +12,9 @@ const Rate = ({ rate }) => (
   <Consumer>
     {({ hours, percentage, /*satisfaction,*/ selected, taxes, handleChange }) => (
       <Styled
-        className={'Rate' + (selected === rate ? ' selected' : '')}
+        className={'Rate' + (selected.toFixed(1) === rate.toFixed(1) ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
       >
-        ({rate} === {selected} = {rate === selected})
         <h2>{rate}€ / h</h2>
         <div className="billing">
           <div>Billing:</div>
