@@ -18,7 +18,7 @@ const Form = () => (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href={`https://edenred.fi/fi/tyonantaja/lounasetu/tyopaivakalenteri/tyopaivakalenteri-${(new Date()).getFullYear()}/`}
+                href="https://edenred.fi/fi/tyonantaja/tyopaivakalenteri/"
               >
                 Days:
               </a>
@@ -89,8 +89,16 @@ const Form = () => (
               rel="noopener noreferrer"
               href="https://www.vero.fi/henkiloasiakkaat/verokortti-ja-veroilmoitus/verokortti/veroprosenttilaskuri/"
             >
-              Taxes:
+              Taxes
           </a>
+            (<a
+              target="_blank"
+              rel="noopener noreferrer"
+              href="https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/"
+            >)
+              additional
+          </a>
+          :
           </div>
           <div>
             <input
