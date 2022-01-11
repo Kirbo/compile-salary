@@ -32,9 +32,9 @@ export const PROPERTIES = {
   SATISFACTION: 'satisfaction',
   SELECTED: 'selected',
   TAXES: 'taxes',
-  FROM: 'from',
-  STEP: 'step',
-  TO: 'to',
+  FROM: 'FROM',
+  STEP: 'STEP',
+  TO: 'TO',
 }
 
 // Default/average values

@@ -8,7 +8,7 @@ const { FROM, TO, STEP } = RATES;
 
 const rates = [];
 for (let rate = FROM; rate <= TO; rate += STEP) {
-  rates.push(rate);
+  rates.push(rate.toFixed(1));
 }
 
 const Rates = () => (
