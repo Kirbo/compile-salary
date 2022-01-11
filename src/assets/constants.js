@@ -32,6 +32,9 @@ export const PROPERTIES = {
   SATISFACTION: 'satisfaction',
   SELECTED: 'selected',
   TAXES: 'taxes',
+  FROM: 'from',
+  STEP: 'step',
+  TO: 'to',
 }
 
 // Default/average values
@@ -42,6 +45,9 @@ export const AVERAGES = {
   [PROPERTIES.SATISFACTION]: 4.6,
   [PROPERTIES.SELECTED]: 95,
   [PROPERTIES.TAXES]: 40.25,
+  [PROPERTIES.FROM]: 70,
+  [PROPERTIES.STEP]: 2.5,
+  [PROPERTIES.TO]: 130,
 };
 
 // Rate cards to render

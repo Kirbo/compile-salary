@@ -34,12 +34,14 @@ const Rate = ({ rate }) => (
             <b>{formatNumber((hours * rate * (percentage / 100)) - (hours * rate * (percentage / 100) + 20) * (taxes / 100))} €</b>
           </div>
         </div>
+        {/*
         <div className="total-net-bonus">
           <div>Net Salary + Bonus:</div>
           <div className="my-cut">
             <b>{formatNumber((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction))) - ((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction)) + 20) * (taxes / 100)))} €</b>
           </div>
         </div>
+        */}
       </Styled>
     )}
   </Consumer>

@@ -66,6 +66,7 @@ const Form = () => (
             <span>%</span>
           </div>
         </div>
+        {/*
         <div className="content">
           <div>Satisfaction:</div>
           <div>
@@ -80,6 +81,7 @@ const Form = () => (
             <span />
           </div>
         </div>
+        */}
         <div className="content">
           <div>
             <a
@@ -102,7 +104,9 @@ const Form = () => (
             <span>%</span>
           </div>
         </div>
+        {/*
         <Bonus />
+        */}
       </Styled>
     )}
   </Consumer>
