@@ -20,7 +20,7 @@ const Form = () => (
               <a
                 target="_blank"
                 rel="noopener noreferrer"
-                href="https://edenred.fi/fi/tyonantaja/tyopaivakalenteri/"
+                href="https://edenred.fi/fi/blog/tyopaivakalenteri"
               >
                 Days:
               </a>
@@ -97,9 +97,9 @@ const Form = () => (
               target="_blank"
               rel="noopener noreferrer"
               href="https://www.vero.fi/yritykset-ja-yhteisot/verot-ja-maksut/yritys_tyonantajana/sosiaalivakuutusmaksut/"
-            >)
+            >
               additional
-          </a>
+          </a>)
           :
           </div>
           <div>
