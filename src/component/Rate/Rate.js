@@ -3,7 +3,7 @@ import PropTypes from 'prop-types';
 import styled from 'styled-components';
 
 import { Consumer } from '../../container/App/Context';
-import { formatNumber /*, getBonus */ } from '../../assets/utils';
+import { formatNumber, getBonus } from '../../assets/utils';
 import { PROPERTIES } from '../../assets/constants';
 
 const { SELECTED } = PROPERTIES;

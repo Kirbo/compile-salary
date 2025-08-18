@@ -1,8 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 
-/*
 import Bonus from '../Bonus';
+/*
 */
 
 import { Consumer } from '../../container/App/Context';
