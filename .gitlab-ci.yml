@@ -1,4 +1,4 @@
-image: kirbownz/node10-rsync-python-ssh
+image: node:10
 
 ###### STAGES #################################################################
 stages:
@@ -7,31 +7,20 @@ stages:
   - build
   - deploy
 
-###### TEMPLATES ##############################################################
-.general: &general
-  tags:
-    - gitlab-org
-  variables:
-    GIT_STRATEGY: fetch
-
 variables:
-  # Docker in Docker variables
-  DOCKER_HOST: "tcp://docker:2375"
+  GIT_STRATEGY: fetch
 
 ###### JOBS ###################################################################
 install:
-  <<: *general
   stage: install
   artifacts:
     paths:
       - node_modules
     expire_in: 1 day
   script:
-    - rm yarn.lock
     - yarn
 
 test:
-  <<: *general
   stage: test
   dependencies:
     - install
@@ -39,7 +28,6 @@ test:
     - yarn test
 
 build:
-  <<: *general
   stage: build
   dependencies:
     - install
