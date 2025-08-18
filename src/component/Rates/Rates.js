@@ -23,7 +23,7 @@ const Styled = styled.div`
   margin-top: 100px;
 
   @media screen and (orientation:portrait) {
-    margin-top: 160px;
+    margin-top: 196px;
     flex-direction: column;
   }
 `;

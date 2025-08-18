@@ -79,8 +79,6 @@ const Form = () => (
             <span />
           </div>
         </div>
-        {/*
-        */}
         <div className="content">
           <div>
             <a
@@ -90,6 +88,7 @@ const Form = () => (
             >
               Taxes
           </a>
+          <div className="hide-on-mobile-landscape">
             (<a
               target="_blank"
               rel="noopener noreferrer"
@@ -97,6 +96,7 @@ const Form = () => (
             >
               additional
           </a>)
+          </div>
           :
           </div>
           <div>
@@ -112,8 +112,6 @@ const Form = () => (
           </div>
         </div>
         <Bonus />
-        {/*
-        */}
       </Styled>
     )}
   </Consumer>
@@ -232,6 +230,10 @@ const Styled = styled.div`
 
   @media screen and (orientation:landscape) and (max-height: 450px) {
     margin: 0 !important;
+
+    .hide-on-mobile-landscape {
+      display: none;
+    }
   }
 `;
 
