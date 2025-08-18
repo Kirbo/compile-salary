@@ -10,7 +10,7 @@ const { SELECTED } = PROPERTIES;
 
 const Rate = ({ rate }) => (
   <Consumer>
-    {({ hours, percentage, /*satisfaction,*/ selected, taxes, handleChange }) => (
+    {({ hours, percentage, satisfaction, selected, taxes, handleChange }) => (
       <Styled
         className={'Rate' + (selected.toFixed(1) === rate ? ' selected' : '')}
         onClick={() => handleChange(SELECTED, rate)}
@@ -40,15 +40,13 @@ const Rate = ({ rate }) => (
             <b>{formatNumber((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction))) - ((hours * rate * (percentage / 100) + (3 * getBonus(satisfaction)) + 20) * (taxes / 100)))} €</b>
           </div>
         </div>
-        {/*
-        */}
       </Styled>
     )}
   </Consumer>
 );
 
 Rate.propTypes = {
-  rate: PropTypes.number
+  rate: PropTypes.string
 };
 
 const Styled = styled.div`
