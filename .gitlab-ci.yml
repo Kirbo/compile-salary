@@ -43,24 +43,7 @@ build:
   stage: build
   dependencies:
     - install
-  artifacts:
-    paths:
-      - build
-    expire_in: 1 week
+  pages:
+    publish: build
   script:
     - yarn build
-
-# Run the jobs below only for `release` branch.
-update pages:
-  <<: *general
-  stage: deploy
-  dependencies:
-    - build
-  script:
-    - mkdir -p ~/.ssh
-    - echo "${ssh_key}" > ~/.ssh/id_rsa
-    - chmod 700 ~/.ssh
-    - chmod 600 ~/.ssh/id_rsa
-    - echo "${gitconfig}" > ~/.gitconfig
-    - ssh-keyscan -t rsa ${demo_host} >> ~/.ssh/known_hosts
-    - rsync build/ ${demo_user}@${demo_host}:${demo_path} --delete-after -r -v
