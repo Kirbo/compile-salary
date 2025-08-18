@@ -45,17 +45,17 @@ export const AVERAGES = {
   [PROPERTIES.SATISFACTION]: 4.6,
   [PROPERTIES.SELECTED]: 95,
   [PROPERTIES.TAXES]: 40.25,
-  [PROPERTIES.FROM]: 70,
+  [PROPERTIES.FROM]: 60,
   [PROPERTIES.STEP]: 2.5,
-  [PROPERTIES.TO]: 130,
+  [PROPERTIES.TO]: 150,
 };
 
 const SAVED_RATES = JSON.parse(localStorage.getItem(LOCAL_STORAGE_NAME) || "{}");
 
 // Rate cards to render
 export const RATES = {
-  FROM: 70,
+  FROM: 60,
   STEP: 2.5,
-  TO: 130,
+  TO: 150,
   ...SAVED_RATES,
 };
