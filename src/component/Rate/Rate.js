@@ -120,6 +120,7 @@ const Styled = styled.div`
     padding-bottom: 5px;
   }
 
+  & .billing,
   & .total-salary,
   & .total-net,
   & .total-net-bonus {
